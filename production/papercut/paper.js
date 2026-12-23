@@ -219,6 +219,7 @@ function head(L, p) {
 	else { c.save(); c.strokeStyle = lip; c.lineWidth = L.lip ? 10 : 7; c.lineCap = "round"; c.beginPath(); const q = { happy: 20, proud: 20, sly: 14, sad: -20, worried: -14, angry: -14, bored: 0 }[m] ?? 0; c.moveTo(18, -722 - q * 0.4); c.quadraticCurveTo(46, -722 + q, 80, -724 - q * 0.4 - (m === "sly" ? 10 : 0)); c.stroke(); c.restore(); }
 	if (L.stache) piece("M 50 -752 Q 20 -758 2 -732 Q 26 -728 50 -738 Q 74 -728 98 -734 Q 84 -758 50 -752 Z", L.hc, { sh: 0.4 });
 	// hats
+	if (typeof L.hat === "function") L.hat();
 	if (L.hat === "cloche") { piece("M -112 -852 Q -112 -992 12 -992 Q 112 -988 116 -862 Q 0 -902 -112 -852 Z", L.hatc); piece("M -112 -884 Q 0 -930 115 -892 L 116 -868 Q 0 -906 -112 -860 Z", C.cream, { sh: 0.4 }); piece(el(-62, -900, 28), C.gold, { sh: 0.6 }); piece(el(-62, -900, 11), C.cream, { sh: 0.3 }); }
 	if (L.hat === "pill") { piece("M -74 -925 L -64 -992 Q 10 -1014 78 -988 L 84 -920 Q 10 -950 -74 -925 Z", L.hatc); piece("M -73 -946 Q 10 -970 82 -942 L 83 -930 Q 10 -957 -74 -933 Z", C.cream, { sh: 0.4 }); }
 	if (L.hat === "flat") { piece("M -114 -872 Q -128 -975 10 -978 Q 110 -972 118 -890 L 110 -880 Q 0 -912 -114 -872 Z", L.hatc); piece("M 30 -900 Q 110 -912 156 -872 Q 100 -866 38 -876 Z", L.hatc); }
@@ -254,7 +255,7 @@ function setup(L, dur) {
 	lines = L; total = dur; const a = (id, w, d = -0.08) => T(id, w) + d, S = (t, f, v) => [max(0, t), `assets/sounds/${f}.wav`, v];
 	shots = REEL.shots(a); caps = L.flatMap((l) => group(l.words.slice(0, REEL.captionOnly?.[l.id])));
 	const sfx = REEL.sounds(S, a); for (const [t, , k] of shots) if (k && k !== "cut") sfx.push([max(0, t - 0.05), "whoosh", 0.35]);
-	return { sfx, music: REEL.music, shots: shots.map(([t, n]) => [t, n]) };
+	return { sfx, music: REEL.music, musicVolume: REEL.musicVolume ?? 0.07, shots: shots.map(([t, n]) => [t, n]) };
 }
 function group(ws) { const out = []; let g = []; ws.forEach((w, i) => { g.push(w); const len = tw(g.map((x) => x.w).join(" "), 84); if (/[.,!?:]$/.test(w.w) || g.length === 4 || i === ws.length - 1 || len + tw(" " + (ws[i + 1]?.w || ""), 84) > 830) { out.push(g); g = []; } }); return out; }
 function captions(t) {

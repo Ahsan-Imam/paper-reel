@@ -39,9 +39,10 @@ if (mode === "sheet") {
 	for (const [i, s] of at.entries()) writeFileSync(path.join(work, `s${String(i).padStart(2, "0")}.jpg`), await p.draw(s));
 	p.close(); const cols = Math.min(6, at.length);
 	execFileSync(ff, ["-v", "error", "-y", "-i", path.join(work, "s%02d.jpg"), "-frames:v", "1", "-vf", `trim=end_frame=${at.length},scale=${cols > 3 ? 360 : 640}:-2,tile=${cols}x${Math.ceil(at.length / cols)}`, path.join(work, "sheet.png")]);
+	for (const l of timeline) console.log(l.id, l.words.map((w) => `${w.s.toFixed(1)} ${w.w}`).join("  ")); // when each word is said
 	console.log(p.info.shots.map(([s, n]) => `${s.toFixed(2)} ${n}`).join("\n"), `\n${total.toFixed(2)}s, ${((Date.now() - began) / at.length).toFixed(0)} ms a frame`);
 } else if (mode === "video" || mode === "mix") {
-	const N = mode === "mix" ? 1 : 4, pages = await Promise.all(Array.from({ length: N }, page)), { sfx, music } = pages[0].info, silent = path.join(work, "silent.mp4");
+	const N = mode === "mix" ? 1 : 4, pages = await Promise.all(Array.from({ length: N }, page)), { sfx, music, musicVolume } = pages[0].info, silent = path.join(work, "silent.mp4");
 	if (mode === "video") {
 	const enc = spawn(ff, ["-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(FPS), "-i", "-", "-vf", "scale=out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", "16", "-preset", "medium", silent], { stdio: ["pipe", "inherit", "inherit"] });
 	const done = new Promise((ok, no) => enc.on("exit", (code) => (code ? no(new Error(`ffmpeg ${code}`)) : ok())));
@@ -54,7 +55,7 @@ if (mode === "sheet") {
 	const missing = (f) => !existsSync(path.join(root, f)) && (console.warn(`left out, not on this computer: ${f}`), true); // sounds and music are not in git
 	for (const l of timeline) add(["-i", path.join(voice, `${l.id}.mp3`)], `atrim=${l.from}:${l.from + (l.end - l.start) * K},asetpts=PTS-STARTPTS,asetrate=${24000 * RATE},aresample=48000,atempo=${TEMPO},afade=t=in:d=0.01,volume=1.6,aformat=channel_layouts=stereo,adelay=${Math.round(l.start * 1000)}:all=1`);
 	for (const [s, file, v] of sfx) { const w = file === "whoosh"; if (!w && missing(file)) continue; add(w ? ["-f", "lavfi", "-t", "0.3", "-i", "anoisesrc=color=pink:r=48000:seed=4"] : ["-i", path.join(root, file)], `${w ? "bandpass=f=1100:w=900,afade=t=in:d=0.12,afade=t=out:st=0.12:d=0.18," : "atrim=0:2,"}aresample=48000,volume=${v},aformat=channel_layouts=stereo,adelay=${Math.round(s * 1000)}:all=1`); }
-	if (music && !missing(music)) add(["-stream_loop", "-1", "-i", path.join(root, music)], `atrim=0:${total},aresample=48000,volume=0.07,afade=t=out:st=${total - 0.5}:d=0.5`);
+	if (music && !missing(music)) add(["-stream_loop", "-1", "-i", path.join(root, music)], `atrim=0:${total},aresample=48000,volume=${musicVolume},afade=t=out:st=${total - 0.5}:d=0.5`);
 	// mix first, measure it, then one fixed gain up to -14 LUFS: loudnorm in a single pass kept moving the level and buried the first line
 	const mix = path.join(work, "mix.wav");
 	execFileSync(ff, ["-v", "error", "-y", ...ins, "-filter_complex", `${fl.join(";")};${fl.map((_, i) => `[a${i + 1}]`).join("")}amix=inputs=${n}:normalize=0[a]`, "-map", "[a]", "-c:a", "pcm_f32le", mix]);
