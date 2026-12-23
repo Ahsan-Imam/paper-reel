@@ -1,0 +1,6 @@
+output/
+production/voices/
+assets/sounds/*
+assets/music/*
+.DS_Store
+.env
