@@ -1,6 +1,6 @@
 ---
 name: paper-reel
-description: Use when the user asks for a 2D paper cut-out reel, a retro or vintage collage-style animated short, a "how X really started" true-story reel in that look, or a remake of someone's 2D explainer reel. Makes a vertical 1080x1920 MP4.
+description: Use when the user asks for a 2D paper cut-out reel, a retro or vintage collage-style animated short, a "how X really started" true-story reel in that look, new ideas or topics for such a reel, or a remake of someone's 2D explainer reel. Makes a vertical 1080x1920 MP4.
 ---
 
 # paper-reel
@@ -15,9 +15,29 @@ Worked example: `production/papercut/shopping-cart.json` (the lines) and `shoppi
 | `render.mjs` | voice, stills, video, sound mix |
 | `<name>.json`, `<name>.js` | one reel. `<name>` is lower-case letters, digits and dashes |
 
+## Where the story comes from
+
+- **The user has a topic** ("make one about umbrellas"): find the surprise inside it with the test below, then go to step 2.
+- **The user has no topic** ("make a new reel", "give me ideas"): find new ideas, below.
+- **The user gives a video to remake:** start at step 1.
+
+### Finding a new idea
+
+1. Start from things every viewer touches: kitchen, bathroom, street, school, office, phone, clothes, food. Take ten, from different places.
+2. For each, ask what the viewer would never guess: what was it first sold as? Who laughed at it or refused it? Who was paid, tricked or shamed into using it? What went wrong the day it was made? Who gained from the habit we think is natural?
+3. Search each on the web and drop the ones that fail **the test**:
+   - The surprise fits in one sentence of about 12 words, and a child gets it.
+   - One person wants something, is refused, and does something bold, sneaky or silly about it.
+   - It can be shown with puppets and objects, without charts or long explaining.
+   - It ends on something the viewer still does or owns today.
+   - Two independent sources agree on the surprise itself. Famous stories are often legends: search "<story> myth" too, and drop it if historians doubt the main point.
+   - It is not already a reel in `production/papercut/`.
+4. Give each survivor **one picture idea** that can run through the whole reel and turn on the viewer in the last shot. The shopping cart had puppet strings. Never use the strings again: each story gets its own.
+5. Show the user the best three, each in three lines: the opening sentence, the picture idea with the last shot, and the sources with anything doubtful. Say which one you would make and why. If they asked for a finished reel and not for ideas, make that one without waiting.
+
 ## Steps
 
-1. **Remaking an existing video? Watch it first.** Make a frame sheet, a transcript and the cut times:
+1. **Only for a remake: watch the video first.** Make a frame sheet, a transcript and the cut times:
    `ffmpeg -i in.mp4 -vf "fps=2/3,scale=270:-2,tile=8x3" -frames:v 1 sheet.png` and `whisper-cli -m ~/.cache/whisper/ggml-base.en.bin -f in.wav -np`.
    Ask two things if they are not clear: which look, and how close to stay. If someone else made it, keep the true story but write new lines, a new main idea and new shots. Never trace theirs.
 2. **Check the facts on the web, two sources or more.** Look for a true detail the well-known version leaves out: it becomes the new angle. Keep a list of what is sourced, what is someone's own retelling and what is not confirmed. Never put an invented number, quote or date on screen.

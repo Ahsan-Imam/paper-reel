@@ -1,6 +1,6 @@
 # paper-reel
 
-A Claude Code skill that makes vertical 2D paper cut-out reels (1080x1920 MP4) from a true story: script, voice, puppets, captions and sound. Everything is drawn in code, with no image files.
+A Claude Code skill that makes vertical 2D paper cut-out reels (1080x1920 MP4) from a true story, whether it is your topic, a new idea it finds, or a remake of an existing video: script, voice, puppets, captions and sound. Everything is drawn in code, with no image files.
 
 ## Use it with Claude Code
 
@@ -10,7 +10,13 @@ cd paper-reel
 claude
 ```
 
-Then ask: `/paper-reel make a reel about how the shopping cart became popular`. Claude follows [SKILL.md](.claude/skills/paper-reel/SKILL.md).
+Then ask for any of these:
+
+- `/paper-reel give me new ideas`: it looks for surprising true stories, checks them and suggests three
+- `/paper-reel make a reel about umbrellas`: it finds the surprise in your topic
+- `/paper-reel remake this video.mp4`: same true story, new script and shots
+
+Claude follows [SKILL.md](.claude/skills/paper-reel/SKILL.md).
 
 ## Render the example yourself
 
@@ -28,3 +34,7 @@ node production/papercut/render.mjs shopping-cart video   # output/final/shoppin
 - The free Kokoro voice, run locally: the install command is at the top of [kokoro-voice.py](production/scripts/kokoro-voice.py)
 
 Sounds (`assets/sounds/*.wav`) and music (`assets/music/*.mp3`) are not included. Without them the reel still renders, with the voice only. The example's track is "Scheming Weasel (faster)" by Kevin MacLeod (incompetech.com), CC BY 4.0.
+
+## License
+
+[MIT](LICENSE)
