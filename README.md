@@ -20,7 +20,7 @@ Claude follows [SKILL.md](.claude/skills/paper-reel/SKILL.md).
 
 ## Let it work by itself
 
-`/auto-paper-reel` has every step: setting up the computer, making a whole reel without questions, and a timer that makes one on the days you choose. See [SKILL.md](.claude/skills/auto-paper-reel/SKILL.md). It never posts: finished reels wait in `output/review/`. The unattended run and the timer are new and not yet tested from start to finish: watch the first run.
+`/auto-paper-reel` has every step: setting up the computer, making a whole reel without questions, and a timer that makes one on the days you choose. See [SKILL.md](.claude/skills/auto-paper-reel/SKILL.md). It never posts: finished reels wait in `output/review/`. A full unattended run has been tested (about 10 minutes for one reel). The timer that starts it has not yet: check `status` after its first day.
 
 ## Render the example yourself
 
